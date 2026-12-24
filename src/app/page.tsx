@@ -106,7 +106,7 @@ export default function Home() {
                     <p className="text-sm text-bone/55">{c.tagline}</p>
                   </div>
                 </div>
-                <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                <ul className="mt-6 grid grid-flow-row-dense grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
                   {c.services.map((s) => (
                     <ServiceCard key={s.name} service={s} />
                   ))}
