@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Raul Ramos — AI Developer & Creative Technologist";
+export const alt = "Raul Ramos — Sites, sistemas e IA para o seu negócio";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -24,9 +24,9 @@ export default function OgImage() {
           <div key={i} style={{ position: "absolute", left: d.x, top: d.y, width: d.r * 2, height: d.r * 2, borderRadius: 999, background: d.g ? "#75E66B" : "#F1EEE8", opacity: d.o }} />
         ))}
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", padding: "0 80px", width: 720 }}>
-          <div style={{ fontSize: 22, letterSpacing: 6, color: "#9aa29d" }}>AI DEVELOPER & CREATIVE TECHNOLOGIST</div>
+          <div style={{ fontSize: 22, letterSpacing: 6, color: "#9aa29d" }}>SITES · SISTEMAS · AUTOMAÇÃO · IA</div>
           <div style={{ fontSize: 92, fontWeight: 800, letterSpacing: -4, marginTop: 24, lineHeight: 0.95 }}>RAUL RAMOS</div>
-          <div style={{ fontSize: 44, fontWeight: 700, color: "#75E66B", marginTop: 24, lineHeight: 1.05 }}>I build intelligence.</div>
+          <div style={{ fontSize: 44, fontWeight: 700, color: "#75E66B", marginTop: 24, lineHeight: 1.05 }}>Sites, sistemas e IA para o seu negócio.</div>
           <div style={{ fontSize: 24, color: "#9aa29d", marginTop: 28 }}>Pequenas ideias. Grandes resultados. · @ramosraul.ia</div>
         </div>
       </div>

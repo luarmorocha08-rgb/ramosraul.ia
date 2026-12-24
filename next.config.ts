@@ -11,7 +11,6 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   images: { formats: ["image/avif", "image/webp"] },
-  experimental: { optimizePackageImports: ["three", "gsap"] },
   async rewrites() {
     return [{ source: "/prompts", destination: "/prompts/index.html" }];
   },

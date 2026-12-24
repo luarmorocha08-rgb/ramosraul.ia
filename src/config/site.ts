@@ -2,7 +2,7 @@
  * Configuração central do site. Valores públicos vêm de NEXT_PUBLIC_*,
  * então podem ser lidos tanto no servidor quanto no cliente.
  */
-const whatsapp = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "").replace(/\D/g, "");
+const whatsappNumber = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "5513991776049").replace(/\D/g, "");
 const email = (process.env.NEXT_PUBLIC_CONTACT_EMAIL || "luarmorocha08@gmail.com").trim();
 
 /**
@@ -17,51 +17,36 @@ function siteUrl() {
   return "http://localhost:3000";
 }
 
+/** Link do WhatsApp com a mensagem já escrita. */
+export function whatsappLink(message: string) {
+  return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+}
+
+/** Mensagem padrão para um serviço escolhido no site. */
+export function serviceMessage(service: string) {
+  return `Olá, Raul! Vim pelo seu site e quero saber sobre: ${service}.`;
+}
+
 export const site = {
-  name: "RAUL RAMOS",
-  shortName: "Raul Ramos",
-  signature: "AI Developer & Creative Technologist",
+  name: "Raul Ramos",
+  role: "Desenvolvedor de sites, sistemas e IA",
   slogan: "Pequenas ideias. Grandes resultados.",
-  tagline: "Transformando ideias em experiências digitais inteligentes.",
   description:
-    "Raul Ramos — AI Developer & Creative Technologist. Sites premium, sistemas, automações e experiências digitais impulsionadas por inteligência artificial.",
+    "Raul Ramos desenvolve sites, sistemas, automações e soluções com inteligência artificial para negócios. Escolha o serviço e fale direto pelo WhatsApp.",
   url: siteUrl(),
   locale: "pt_BR",
-  instagram: {
-    handle: "@ramosraul.ia",
-    url: "https://www.instagram.com/ramosraul.ia/",
+  instagram: { handle: "@ramosraul.ia", url: "https://www.instagram.com/ramosraul.ia/" },
+  whatsapp: {
+    number: whatsappNumber,
+    display: whatsappNumber.replace(/^55(\d{2})(\d{5})(\d{4})$/, "($1) $2-$3"),
+    url: whatsappLink("Olá, Raul! Vim pelo seu site e quero conversar sobre um projeto."),
   },
-  whatsapp: whatsapp
-    ? {
-        number: whatsapp,
-        url: `https://wa.me/${whatsapp}?text=${encodeURIComponent(
-          "Olá, Raul! Vim pelo seu site e quero conversar sobre um projeto.",
-        )}`,
-      }
-    : null,
-  email: email ? { address: email, url: `mailto:${email}` } : null,
+  email: { address: email, url: `mailto:${email}` },
 } as const;
 
 export const navItems = [
-  { id: "home", label: "Home" },
-  { id: "about", label: "About" },
-  { id: "lab", label: "AI Lab" },
-  { id: "capabilities", label: "Capabilities" },
-  { id: "projects", label: "Projects" },
-  { id: "contact", label: "Contact" },
+  { href: "#servicos", label: "Serviços" },
+  { href: "#projetos", label: "Projetos" },
+  { href: "#como-funciona", label: "Como funciona" },
+  { href: "#contato", label: "Contato" },
 ] as const;
-
-export type SectionId =
-  | "home"
-  | "about"
-  | "lab"
-  | "capabilities"
-  | "ecosystem"
-  | "projects"
-  | "code"
-  | "workflow"
-  | "terminal"
-  | "orchestration"
-  | "transformation"
-  | "why"
-  | "contact";
