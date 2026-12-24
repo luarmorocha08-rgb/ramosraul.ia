@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { projects } from "../../src/content/projects";
 import { serviceCategories, serviceCount } from "../../src/content/services";
 
 test("página carrega leve: sem 3D, sem canvas e sem rolagem horizontal", async ({ page }) => {
@@ -52,9 +53,13 @@ test("WhatsApp sempre à mão: cabeçalho, contato e botão flutuante", async ({
   await expect(page.getByRole("link", { name: "Falar no WhatsApp" }).last()).toBeVisible();
 });
 
-test("projetos reais com imagem", async ({ page }) => {
+test("projetos reais com imagem e link para o site publicado", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator("#projetos img")).toHaveCount(6);
+  await expect(page.locator("#projetos img")).toHaveCount(projects.length);
+  expect(projects.length).toBe(12);
+  await expect(page.getByRole("link", { name: /^Ver o site / })).toHaveCount(projects.filter((p) => p.url).length);
+  const href = await page.getByRole("link", { name: "Ver o site Zeus Bar" }).getAttribute("href");
+  expect(href).toBe("https://zeus-bar.vercel.app/");
 });
 
 test("e-book e privacidade continuam no ar", async ({ page, request }) => {

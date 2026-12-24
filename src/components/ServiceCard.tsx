@@ -5,7 +5,7 @@ import { CheckIcon, ChevronIcon, WhatsAppIcon } from "./icons";
 /** Um serviço: o que é, o que inclui (quando houver) e um botão direto para o WhatsApp. */
 export default function ServiceCard({ service }: { service: Service }) {
   return (
-    <li className={`card relative flex flex-col p-6 ${service.highlight ? "border-signal/50" : ""}`}>
+    <li className={`card card-hover reveal relative flex flex-col p-6 ${service.highlight ? "border-signal/50" : ""}`}>
       {service.highlight && (
         <span className="absolute -top-3 left-6 rounded-full bg-signal px-3 py-1 text-xs font-semibold text-ink">{service.highlight}</span>
       )}

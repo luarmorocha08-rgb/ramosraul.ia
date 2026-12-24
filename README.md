@@ -2,7 +2,7 @@
 
 Site de serviços de **Raul Ramos** ([@ramosraul.ia](https://www.instagram.com/ramosraul.ia/)): o cliente escolhe o serviço e toca em **“Quero este serviço”**, que abre o WhatsApp com a mensagem já escrita.
 
-Feito para ser leve: sem 3D, sem animações rodando sozinhas e sem JavaScript de efeitos. Todas as páginas são estáticas.
+Feito para ser leve: sem 3D e sem JavaScript de efeitos. As animações (reflexo nos botões, anel de luz na foto, cards surgindo na rolagem) são só CSS e param para quem ativa "reduzir movimento" no sistema. Todas as páginas são estáticas.
 
 ## Começando
 
@@ -25,7 +25,7 @@ Requer Node.js 20.9+.
 | O quê | Arquivo |
 |---|---|
 | Serviços (mesmo catálogo da Nexora, sem preços) | `src/content/services.ts` |
-| Projetos do portfólio | `src/content/projects.ts` (capas em `public/images/projects/`) |
+| Projetos do portfólio (do mais recente ao mais antigo) | `src/content/projects.ts` (capas 1440×900 em `public/images/projects/`) |
 | WhatsApp, e-mail, Instagram, textos de SEO | `src/config/site.ts` |
 | Página inicial | `src/app/page.tsx` |
 | Cores e estilos | `src/app/globals.css` |
@@ -49,5 +49,5 @@ A Vercel publica automaticamente cada push na branch de produção do repositór
 
 | | Performance | Acessibilidade | Boas práticas | SEO |
 |---|---|---|---|---|
-| Celular | 94 | 100 | 100 | 100 |
+| Celular | 93 | 100 | 100 | 100 |
 | Computador | 100 | 100 | 100 | 100 |

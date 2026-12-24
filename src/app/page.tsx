@@ -23,10 +23,10 @@ export default function Home() {
         {/* ── Início ───────────────────────────────────────── */}
         <section id="inicio" className="border-b border-line">
           <div className="container-x grid items-center gap-10 py-14 md:grid-cols-[1.25fr_1fr] md:py-20">
-            <div>
+            <div className="hero-in">
               <p className="kicker">{site.role}</p>
               <h1 className="mt-4 text-[clamp(2.2rem,6vw,3.9rem)] font-bold leading-[1.04]">
-                Sites, sistemas e <span className="text-signal">inteligência artificial</span> para o seu negócio.
+                Sites, sistemas e <span className="text-shimmer">inteligência artificial</span> para o seu negócio.
               </h1>
               <p className="mt-5 max-w-xl text-lg leading-relaxed text-bone/70">
                 Escolha o serviço, toque no botão e fale direto comigo no WhatsApp. Sem enrolação.
@@ -42,17 +42,19 @@ export default function Home() {
               <p className="mt-6 text-sm text-steel">{site.slogan}</p>
             </div>
             <div className="relative mx-auto w-full max-w-[380px]">
+              <div className="photo-glow" aria-hidden />
+              <div className="photo-ring" aria-hidden />
               <Image
-                src="/images/raul.jpg"
+                src="/images/raul-ramos.jpg"
                 alt="Raul Ramos"
-                width={660}
-                height={825}
+                width={880}
+                height={1100}
                 priority
                 sizes="(min-width: 768px) 380px, 90vw"
-                className="aspect-[4/5] w-full rounded-3xl border border-line object-cover"
+                className="relative aspect-[4/5] w-full rounded-3xl object-cover"
               />
-              <div className="card absolute -bottom-5 left-4 right-4 flex items-center gap-3 px-4 py-3">
-                <span className="size-2.5 shrink-0 rounded-full bg-whatsapp" aria-hidden />
+              <div className="card float absolute -bottom-5 left-4 right-4 flex items-center gap-3 px-4 py-3 shadow-[0_16px_40px_-16px_rgb(0_0_0/0.8)]">
+                <span className="ping relative isolate size-2.5 shrink-0 rounded-full bg-whatsapp" aria-hidden />
                 <p className="text-sm text-bone/80">
                   Atendimento direto com quem desenvolve: <strong className="text-bone">Raul Ramos</strong>
                 </p>
@@ -70,7 +72,7 @@ export default function Home() {
                 <li key={c.slug}>
                   <a
                     href={`#${c.slug}`}
-                    className="card flex h-full flex-col gap-3 p-4 transition-colors hover:border-signal/60 hover:bg-night/60 md:p-5"
+                    className="card card-hover flex h-full flex-col gap-3 p-4 hover:bg-night/60 md:p-5"
                   >
                     <span className="grid size-11 place-items-center rounded-xl bg-signal/10 text-signal">
                       <CategoryGlyph icon={c.icon} className="size-6" />
@@ -130,15 +132,36 @@ export default function Home() {
             <p className="kicker">Projetos</p>
             <h2 className="mt-3 text-3xl font-bold md:text-4xl">Alguns trabalhos recentes</h2>
             <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {projects.map((p) => (
-                <li key={p.id} className="card overflow-hidden">
-                  {p.image && (
-                    <Image src={p.image} alt={`Página inicial do site ${p.name}`} width={1440} height={900} sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw" className="aspect-[16/10] w-full object-cover object-top" />
-                  )}
-                  <div className="p-5">
-                    <p className="text-xs text-bone/50">{p.context}</p>
+              {projects.map((p, i) => (
+                <li key={p.id} className="card card-hover reveal group flex flex-col overflow-hidden">
+                  <div className="overflow-hidden">
+                    <Image
+                      src={p.image}
+                      alt={`Página inicial do site ${p.name}`}
+                      width={1440}
+                      height={900}
+                      sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
+                      className="aspect-[16/10] w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.04]"
+                    />
+                  </div>
+                  <div className="flex flex-1 flex-col p-5">
+                    <p className="flex items-center gap-2 text-xs text-bone/50">
+                      {i < 6 && <span className="rounded-full bg-signal/15 px-2 py-0.5 font-semibold text-signal">Novo</span>}
+                      {p.context}
+                    </p>
                     <h3 className="mt-1 text-lg font-semibold">{p.name}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-bone/65">{p.description}</p>
+                    <p className="mt-2 flex-1 text-sm leading-relaxed text-bone/65">{p.description}</p>
+                    {p.url && (
+                      <a
+                        href={p.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-4 inline-flex items-center gap-1.5 self-start text-sm font-semibold text-signal hover:underline"
+                        aria-label={`Ver o site ${p.name}`}
+                      >
+                        Ver site <ArrowIcon className="size-3.5" />
+                      </a>
+                    )}
                   </div>
                 </li>
               ))}
@@ -166,7 +189,7 @@ export default function Home() {
           <h2 className="mt-3 text-3xl font-bold md:text-4xl">Simples do começo ao fim</h2>
           <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {steps.map((s, i) => (
-              <li key={s.title} className="card p-6">
+              <li key={s.title} className="card card-hover reveal p-6">
                 <span className="font-display text-3xl font-bold text-signal">{String(i + 1).padStart(2, "0")}</span>
                 <h3 className="mt-3 text-lg font-semibold">{s.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-bone/65">{s.text}</p>
@@ -217,7 +240,7 @@ export default function Home() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Falar no WhatsApp"
-        className="fixed bottom-5 right-5 z-50 hidden size-14 md:grid place-items-center rounded-full bg-whatsapp text-[#06210f] shadow-[0_10px_30px_-6px_rgb(37_211_102/0.6)] transition-transform hover:scale-105"
+        className="ping isolate fixed bottom-5 right-5 z-50 hidden size-14 md:grid place-items-center rounded-full bg-whatsapp text-[#06210f] shadow-[0_10px_30px_-6px_rgb(37_211_102/0.6)] transition-transform hover:scale-105"
       >
         <WhatsAppIcon className="size-7" />
       </a>
