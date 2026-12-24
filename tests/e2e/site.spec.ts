@@ -56,7 +56,9 @@ test("WhatsApp sempre à mão: cabeçalho, contato e botão flutuante", async ({
 test("projetos reais com imagem e link para o site publicado", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("#projetos img")).toHaveCount(projects.length);
-  expect(projects.length).toBe(12);
+  expect(projects.length).toBe(11);
+  expect(projects.some((p) => p.id === "nakafit")).toBe(false);
+  await expect(page.locator("#projetos").getByText("Novo", { exact: true })).toHaveCount(5);
   await expect(page.getByRole("link", { name: /^Ver o site / })).toHaveCount(projects.filter((p) => p.url).length);
   const href = await page.getByRole("link", { name: "Ver o site Zeus Bar" }).getAttribute("href");
   expect(href).toBe("https://zeus-bar.vercel.app/");

@@ -16,6 +16,8 @@ export interface Project {
   description: string;
   image: string;
   url?: string;
+  /** exibe o selo "Novo" */
+  isNew?: boolean;
 }
 
 export const projects: Project[] = [
@@ -26,6 +28,7 @@ export const projects: Project[] = [
     description: "Site com agendamento online, serviços com fotos e galeria de cortes, para clientes marcarem o horário sem precisar ligar.",
     image: "/images/projects/db-barbearia.jpg",
     url: "https://db-barbearia.vercel.app/",
+    isNew: true,
   },
   {
     id: "zeus-bar",
@@ -34,6 +37,7 @@ export const projects: Project[] = [
     description: "Cardápio em 3D com realidade aumentada, pedidos que vão direto para a cozinha, reservas online e painel com métricas do bar.",
     image: "/images/projects/zeus-bar.jpg",
     url: "https://zeus-bar.vercel.app/",
+    isNew: true,
   },
   {
     id: "katsuya",
@@ -42,6 +46,7 @@ export const projects: Project[] = [
     description: "Cardápio com os pratos em 3D na mesa, delivery pelo WhatsApp, reservas e painel de controle de mesas e comandas.",
     image: "/images/projects/katsuya.jpg",
     url: "https://katsuya-ochre.vercel.app/",
+    isNew: true,
   },
   {
     id: "infinity-containers",
@@ -50,6 +55,7 @@ export const projects: Project[] = [
     description: "Site institucional com domínio próprio: catálogo de containers, projetos personalizados, serviços e pedido de orçamento.",
     image: "/images/projects/infinity-containers.jpg",
     url: "https://www.infinitycontainers.com.br/",
+    isNew: true,
   },
   {
     id: "top3",
@@ -58,13 +64,7 @@ export const projects: Project[] = [
     description: "Vitrine de produtos com busca e carrinho de orçamento, páginas de assistência técnica e obras, e atendimento pelo WhatsApp.",
     image: "/images/projects/top3.jpg",
     url: "https://top3-nu.vercel.app/",
-  },
-  {
-    id: "nakafit",
-    name: "Nakafit",
-    context: "Aplicativo de saúde e treino",
-    description: "App de diário alimentar com calorias, macros, peso, água e metas, usando a tabela brasileira de alimentos.",
-    image: "/images/projects/nakafit.jpg",
+    isNew: true,
   },
   {
     id: "franca-joias",

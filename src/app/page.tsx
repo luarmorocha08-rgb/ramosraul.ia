@@ -132,7 +132,7 @@ export default function Home() {
             <p className="kicker">Projetos</p>
             <h2 className="mt-3 text-3xl font-bold md:text-4xl">Alguns trabalhos recentes</h2>
             <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {projects.map((p, i) => (
+              {projects.map((p) => (
                 <li key={p.id} className="card card-hover reveal group flex flex-col overflow-hidden">
                   <div className="overflow-hidden">
                     <Image
@@ -146,7 +146,7 @@ export default function Home() {
                   </div>
                   <div className="flex flex-1 flex-col p-5">
                     <p className="flex items-center gap-2 text-xs text-bone/50">
-                      {i < 6 && <span className="rounded-full bg-signal/15 px-2 py-0.5 font-semibold text-signal">Novo</span>}
+                      {p.isNew && <span className="rounded-full bg-signal/15 px-2 py-0.5 font-semibold text-signal">Novo</span>}
                       {p.context}
                     </p>
                     <h3 className="mt-1 text-lg font-semibold">{p.name}</h3>
